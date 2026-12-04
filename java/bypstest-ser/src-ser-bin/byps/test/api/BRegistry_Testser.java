@@ -455,6 +455,7 @@ public class BRegistry_Testser extends BRegistry {
 		new BRegisteredSerializer(1999943579, "byps.test.api.remote.BSerializer_1999943579"),
 		new BRegisteredSerializer(2007476251, "byps.test.api.srvr.BSerializer_2007476251"),
 		new BRegisteredSerializer(2011881553, "byps.test.api.BSerializer_2011881553"),
+		new BRegisteredSerializer(2011915397, "byps.test.api.remote.BSerializer_2011915397"),
 		new BRegisteredSerializer(2016865344, "byps.test.api.srvr.BSerializer_2016865344"),
 		new BRegisteredSerializer(2028443792, "byps.test.api.BSerializer_2028443792"),
 		new BRegisteredSerializer(2029769285, "byps.test.api.remote.BSerializer_2029769285"),

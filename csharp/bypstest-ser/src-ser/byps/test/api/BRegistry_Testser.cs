@@ -452,6 +452,7 @@ namespace byps.test.api
 			new BRegisteredSerializer(1999943579, "byps.test.api.remote.BSerializer_1999943579", byps.test.api.remote.BSerializer_1999943579.instance),
 			new BRegisteredSerializer(2007476251, "byps.test.api.srvr.BSerializer_2007476251", byps.test.api.srvr.BSerializer_2007476251.instance),
 			new BRegisteredSerializer(2011881553, "byps.test.api.BSerializer_2011881553", byps.test.api.BSerializer_2011881553.instance),
+			new BRegisteredSerializer(2011915397, "byps.test.api.remote.BSerializer_2011915397", byps.test.api.remote.BSerializer_2011915397.instance),
 			new BRegisteredSerializer(2016865344, "byps.test.api.srvr.BSerializer_2016865344", byps.test.api.srvr.BSerializer_2016865344.instance),
 			new BRegisteredSerializer(2028443792, "byps.test.api.BSerializer_2028443792", byps.test.api.BSerializer_2028443792.instance),
 			new BRegisteredSerializer(2029769285, "byps.test.api.remote.BSerializer_2029769285", byps.test.api.remote.BSerializer_2029769285.instance),

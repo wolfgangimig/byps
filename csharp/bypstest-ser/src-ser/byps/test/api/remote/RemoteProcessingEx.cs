@@ -22,6 +22,22 @@ namespace byps.test.api.remote
 		/// </summary>
 		Task<bool> GetValueAfterProcessingExceptionsAsync(int sleepSeconds);
 		
+		/// <summary>
+		/// Check that the client IP address is available in the server method.
+		/// </summary>
+		/// <remarks>
+		/// BYPS-98
+		/// </remarks>
+		String GetClientIp();
+		void GetClientIp(BAsyncResult<String> asyncResult) ;
+		/// <summary>
+		/// Check that the client IP address is available in the server method.
+		/// </summary>
+		/// <remarks>
+		/// BYPS-98
+		/// </remarks>
+		Task<String> GetClientIpAsync();
+		
 		
 	}
 }  // end namespace

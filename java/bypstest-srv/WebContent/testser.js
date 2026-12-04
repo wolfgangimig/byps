@@ -563,7 +563,7 @@ byps.test.api.enu.MyEncoding = {
 };
 
 byps.test.api.prim.PrimitiveTypesC_Type = function() {
-	this.STRING_WITH_SPECIAL_CHARS = "pilcrow:\u00b6 - Euro:\u20ac - Emoji:\ud83d\ude2b";
+	this.STRING_WITH_SPECIAL_CHARS = "\ud83d\udc4d - 0000:\u0000 - pilcrow:\u00b6 - Euro:\u20ac - Emoji:\ud83d\ude2b";
 	// boolVal // boolean
 	// byteVal // byte
 	// charVal // char
@@ -2211,6 +2211,14 @@ byps.test.api.remote.BStub_RemoteProcessingEx = function(transport) {
 byps.test.api.remote.BStub_RemoteProcessingEx.prototype.getValueAfterProcessingExceptions = function(sleepSeconds, __byps__asyncResult) {
 	// checkpoint byps.gen.js.GenRemoteStub:40
 	var req =  { _typeId : 1155485035, sleepSeconds : sleepSeconds };
+	var ret = this.transport.sendMethod(req, __byps__asyncResult);
+	return ret;
+};
+
+// checkpoint byps.gen.js.PrintContext:122
+byps.test.api.remote.BStub_RemoteProcessingEx.prototype.getClientIp = function(__byps__asyncResult) {
+	// checkpoint byps.gen.js.GenRemoteStub:40
+	var req =  { _typeId : 2011915397 };
 	var ret = this.transport.sendMethod(req, __byps__asyncResult);
 	return ret;
 };
@@ -4366,6 +4374,15 @@ byps.test.api.BServer_Testser = function(transport) {
 				432867947, // _typeId of result class
 				function(remote, methodObj, methodResult) {
 					remote.async_getValueAfterProcessingExceptions(methodObj.sleepSeconds, methodResult);
+				}
+			],
+			
+			// Method getClientIp
+			2011915397 : [ // _typeId of request class
+				790485113, // _typeId of remote interface
+				534004421, // _typeId of result class
+				function(remote, methodObj, methodResult) {
+					remote.async_getClientIp(methodResult);
 				}
 			],
 		
@@ -9366,6 +9383,16 @@ byps.test.api.BRegistry_Testser = function() {
 		
 		// byps.test.api.remote.BRequest_RemotePrimitiveTypes_voidFunctionVoid
 		2033139391 : new byps.BSerializer(
+			// checkpoint byps.gen.js.GenRegistry:147
+			null,
+			// checkpoint byps.gen.js.GenRegistry:147
+			null,
+			// inlineInstance
+			false
+		),
+		
+		// byps.test.api.remote.BRequest_RemoteProcessingEx_getClientIp
+		2011915397 : new byps.BSerializer(
 			// checkpoint byps.gen.js.GenRegistry:147
 			null,
 			// checkpoint byps.gen.js.GenRegistry:147

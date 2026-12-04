@@ -3460,6 +3460,15 @@ class RemoteProcessingEx : public virtual BRemote {
 	public: virtual bool getValueAfterProcessingExceptions(int32_t sleepSeconds)  = 0;
 	public: virtual void getValueAfterProcessingExceptions(int32_t sleepSeconds, ::std::function< void (bool, BException ex) > asyncResult)  = 0;
 	
+	/// <summary>
+	/// Check that the client IP address is available in the server method.
+	/// </summary>
+	/// <remarks>
+	/// BYPS-98
+	/// </remarks>
+	public: virtual ::std::wstring getClientIp()  = 0;
+	public: virtual void getClientIp(::std::function< void (::std::wstring, BException ex) > asyncResult)  = 0;
+	
 	
 };
 
@@ -3481,6 +3490,8 @@ class BStub_RemoteProcessingEx : public BStub, public virtual RemoteProcessingEx
 	public: virtual BTYPEID BSerializable_getTypeId();
 	public: virtual bool getValueAfterProcessingExceptions(int32_t sleepSeconds) ;
 	public: virtual void getValueAfterProcessingExceptions(int32_t sleepSeconds, ::std::function< void (bool, BException ex) > asyncResult) ;
+	public: virtual ::std::wstring getClientIp() ;
+	public: virtual void getClientIp(::std::function< void (::std::wstring, BException ex) > asyncResult) ;
 	
 };
 }}}}

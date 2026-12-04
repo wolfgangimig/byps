@@ -16,4 +16,11 @@ public interface RemoteProcessingEx extends BRemote {
    */
 	public boolean getValueAfterProcessingExceptions(int sleepSeconds) throws RemoteException;
 	
+	/**
+	 * Check that the client IP address is available in the server method.
+	 * BYPS-98
+	 * @return
+	 * @throws RemoteException
+	 */
+	public String getClientIp() throws RemoteException;
 }

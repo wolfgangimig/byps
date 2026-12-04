@@ -5838,6 +5838,28 @@ class BRequest_RemotePrimitiveTypes_voidFunctionVoid : public BMethodRequest {
 
 // checkpoint byps.gen.cpp.GenApiClass:668
 //-------------------------------------------------
+// BRequest_RemoteProcessingEx_getClientIp
+// typeId=2011915397
+
+namespace byps { namespace test { namespace api { namespace remote { 
+
+using namespace ::byps;
+
+class BRequest_RemoteProcessingEx_getClientIp : public BMethodRequest {
+	
+	// checkpoint byps.gen.cpp.GenApiClass:504
+	public: BRequest_RemoteProcessingEx_getClientIp();
+	
+	public: virtual BTYPEID BSerializable_getTypeId();
+	// checkpoint byps.gen.cpp.GenApiClass:886
+	public: void serialize(BIO& ar, const BVERSION version);
+	public: virtual void execute(const PRemote& __byps__remote, PAsyncResult __byps__asyncResult);
+};
+
+}}}}
+
+// checkpoint byps.gen.cpp.GenApiClass:668
+//-------------------------------------------------
 // BRequest_RemoteProcessingEx_getValueAfterProcessingExceptions
 // typeId=1155485035
 
@@ -8069,6 +8091,8 @@ void BSerializer_1293977038(BIO& bio, POBJECT& pObj, PSerializable& pObjS, void*
 void BSerializer_1278149706(BIO& bio, POBJECT& pObj, PSerializable& pObjS, void* pBase);
 // Serializer for byps.test.api.remote.BRequest_RemotePrimitiveTypes_voidFunctionVoid
 void BSerializer_2033139391(BIO& bio, POBJECT& pObj, PSerializable& pObjS, void* pBase);
+// Serializer for byps.test.api.remote.BRequest_RemoteProcessingEx_getClientIp
+void BSerializer_2011915397(BIO& bio, POBJECT& pObj, PSerializable& pObjS, void* pBase);
 // Serializer for byps.test.api.remote.BRequest_RemoteProcessingEx_getValueAfterProcessingExceptions
 void BSerializer_1155485035(BIO& bio, POBJECT& pObj, PSerializable& pObjS, void* pBase);
 // Serializer for byps.test.api.remote.BRequest_RemoteReferences_getNode

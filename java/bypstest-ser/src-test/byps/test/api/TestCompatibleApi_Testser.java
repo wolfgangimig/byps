@@ -592,6 +592,9 @@ public class TestCompatibleApi_Testser {
 			if (negotiatedVersion >= 0L) {
 				internalTest_byps_test_api_remote_RemoteProcessingEx_getValueAfterProcessingExceptions(remote);
 			}
+			if (negotiatedVersion >= 0L) {
+				internalTest_byps_test_api_remote_RemoteProcessingEx_getClientIp(remote);
+			}
 		}
 		
 		// byps.test.api.remote.RemoteReferences
@@ -1880,6 +1883,11 @@ public class TestCompatibleApi_Testser {
 		log.info("internalTest_byps_test_api_remote_RemoteProcessingEx_getValueAfterProcessingExceptions()");
 		int		obj142 = 9876543;
 		remote.getValueAfterProcessingExceptions(obj142);
+	}
+	
+	public static void internalTest_byps_test_api_remote_RemoteProcessingEx_getClientIp(byps.test.api.remote.BStub_RemoteProcessingEx remote) throws RemoteException {
+		log.info("internalTest_byps_test_api_remote_RemoteProcessingEx_getClientIp()");
+		remote.getClientIp();
 	}
 	
 	
@@ -3455,6 +3463,13 @@ public class TestCompatibleApi_Testser {
 				boolean				obj289 = true;
 				return obj289;
 			}
+			@Override
+			// checkpoint byps.gen.j.PrintContext:398
+			public java.lang.String getClientIp() throws RemoteException {
+				log.info("RemoteProcessingEx.getClientIp()");
+				java.lang.String				obj290 = "STRING";
+				return obj290;
+			}
 		});
 		
 		server.addRemote(568637225, new byps.test.api.remote.BSkeleton_RemoteReferences() {
@@ -3462,22 +3477,22 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public byps.test.api.refs.Node getNode() throws RemoteException {
 				log.info("RemoteReferences.getNode()");
-				byps.test.api.refs.Node obj291 = new byps.test.api.refs.Node();
-				{
-					byps.test.api.refs.Node obj292 = new byps.test.api.refs.Node();
-					obj292.mapOfNodes = new HashMap<java.lang.String,byps.test.api.refs.Node>();
-					obj292.listOfNodes = new ArrayList<byps.test.api.refs.Node>();
-					obj291.next = obj292;
-				}
+				byps.test.api.refs.Node obj292 = new byps.test.api.refs.Node();
 				{
 					byps.test.api.refs.Node obj293 = new byps.test.api.refs.Node();
 					obj293.mapOfNodes = new HashMap<java.lang.String,byps.test.api.refs.Node>();
 					obj293.listOfNodes = new ArrayList<byps.test.api.refs.Node>();
-					obj291.me = obj293;
+					obj292.next = obj293;
 				}
-				obj291.mapOfNodes = new HashMap<java.lang.String,byps.test.api.refs.Node>();
-				obj291.listOfNodes = new ArrayList<byps.test.api.refs.Node>();
-				return obj291;
+				{
+					byps.test.api.refs.Node obj294 = new byps.test.api.refs.Node();
+					obj294.mapOfNodes = new HashMap<java.lang.String,byps.test.api.refs.Node>();
+					obj294.listOfNodes = new ArrayList<byps.test.api.refs.Node>();
+					obj292.me = obj294;
+				}
+				obj292.mapOfNodes = new HashMap<java.lang.String,byps.test.api.refs.Node>();
+				obj292.listOfNodes = new ArrayList<byps.test.api.refs.Node>();
+				return obj292;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3496,8 +3511,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public BRemote getPublishedRemote(java.lang.String name) throws RemoteException {
 				log.info("RemoteServerCtrl.getPublishedRemote()");
-				BRemote obj294 = null;
-				return obj294;
+				BRemote obj295 = null;
+				return obj295;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3511,8 +3526,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.Set<java.lang.Boolean> getBoolean1() throws RemoteException {
 				log.info("RemoteSetTypes.getBoolean1()");
-				java.util.Set<java.lang.Boolean>				obj295 = new HashSet<java.lang.Boolean>();
-				return obj295;
+				java.util.Set<java.lang.Boolean>				obj296 = new HashSet<java.lang.Boolean>();
+				return obj296;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3523,8 +3538,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.HashSet<java.lang.Byte> getByte1() throws RemoteException {
 				log.info("RemoteSetTypes.getByte1()");
-				java.util.HashSet<java.lang.Byte>				obj296 = new java.util.HashSet<java.lang.Byte>();
-				return obj296;
+				java.util.HashSet<java.lang.Byte>				obj297 = new java.util.HashSet<java.lang.Byte>();
+				return obj297;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3535,8 +3550,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.TreeSet<java.lang.Character> getChar1() throws RemoteException {
 				log.info("RemoteSetTypes.getChar1()");
-				java.util.TreeSet<java.lang.Character>				obj297 = new java.util.TreeSet<java.lang.Character>();
-				return obj297;
+				java.util.TreeSet<java.lang.Character>				obj298 = new java.util.TreeSet<java.lang.Character>();
+				return obj298;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3547,8 +3562,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.Set<java.lang.Short> getShort1() throws RemoteException {
 				log.info("RemoteSetTypes.getShort1()");
-				java.util.Set<java.lang.Short>				obj298 = new HashSet<java.lang.Short>();
-				return obj298;
+				java.util.Set<java.lang.Short>				obj299 = new HashSet<java.lang.Short>();
+				return obj299;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3559,8 +3574,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.Set<java.lang.Integer> getInt1() throws RemoteException {
 				log.info("RemoteSetTypes.getInt1()");
-				java.util.Set<java.lang.Integer>				obj299 = new HashSet<java.lang.Integer>();
-				return obj299;
+				java.util.Set<java.lang.Integer>				obj300 = new HashSet<java.lang.Integer>();
+				return obj300;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3571,8 +3586,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.Set<java.lang.Long> getLong1() throws RemoteException {
 				log.info("RemoteSetTypes.getLong1()");
-				java.util.Set<java.lang.Long>				obj300 = new HashSet<java.lang.Long>();
-				return obj300;
+				java.util.Set<java.lang.Long>				obj301 = new HashSet<java.lang.Long>();
+				return obj301;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3583,8 +3598,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.Set<java.lang.Float> getFloat1() throws RemoteException {
 				log.info("RemoteSetTypes.getFloat1()");
-				java.util.Set<java.lang.Float>				obj301 = new HashSet<java.lang.Float>();
-				return obj301;
+				java.util.Set<java.lang.Float>				obj302 = new HashSet<java.lang.Float>();
+				return obj302;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3595,8 +3610,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.Set<java.lang.Double> getDouble1() throws RemoteException {
 				log.info("RemoteSetTypes.getDouble1()");
-				java.util.Set<java.lang.Double>				obj302 = new HashSet<java.lang.Double>();
-				return obj302;
+				java.util.Set<java.lang.Double>				obj303 = new HashSet<java.lang.Double>();
+				return obj303;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3607,8 +3622,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.Set<java.lang.String> getString1() throws RemoteException {
 				log.info("RemoteSetTypes.getString1()");
-				java.util.Set<java.lang.String>				obj303 = new HashSet<java.lang.String>();
-				return obj303;
+				java.util.Set<java.lang.String>				obj304 = new HashSet<java.lang.String>();
+				return obj304;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3619,8 +3634,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.Set<byps.test.api.prim.PrimitiveTypes> getPrimitiveTypes1() throws RemoteException {
 				log.info("RemoteSetTypes.getPrimitiveTypes1()");
-				java.util.Set<byps.test.api.prim.PrimitiveTypes>				obj304 = new HashSet<byps.test.api.prim.PrimitiveTypes>();
-				return obj304;
+				java.util.Set<byps.test.api.prim.PrimitiveTypes>				obj305 = new HashSet<byps.test.api.prim.PrimitiveTypes>();
+				return obj305;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3631,8 +3646,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.Set<byte[]> getByte2() throws RemoteException {
 				log.info("RemoteSetTypes.getByte2()");
-				java.util.Set<byte[]>				obj305 = new HashSet<byte[]>();
-				return obj305;
+				java.util.Set<byte[]>				obj306 = new HashSet<byte[]>();
+				return obj306;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3643,8 +3658,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.Set<int[]> getInt2() throws RemoteException {
 				log.info("RemoteSetTypes.getInt2()");
-				java.util.Set<int[]>				obj306 = new HashSet<int[]>();
-				return obj306;
+				java.util.Set<int[]>				obj307 = new HashSet<int[]>();
+				return obj307;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3655,8 +3670,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.Set<java.lang.Object> getObj1() throws RemoteException {
 				log.info("RemoteSetTypes.getObj1()");
-				java.util.Set<java.lang.Object>				obj307 = new HashSet<java.lang.Object>();
-				return obj307;
+				java.util.Set<java.lang.Object>				obj308 = new HashSet<java.lang.Object>();
+				return obj308;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3672,8 +3687,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.Set<java.util.Date> getDate1() throws RemoteException {
 				log.info("RemoteSetTypes.getDate1()");
-				java.util.Set<java.util.Date>				obj308 = new HashSet<java.util.Date>();
-				return obj308;
+				java.util.Set<java.util.Date>				obj309 = new HashSet<java.util.Date>();
+				return obj309;
 			}
 		});
 		
@@ -3682,8 +3697,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.io.InputStream getImage() throws RemoteException {
 				log.info("RemoteStreams.getImage()");
-				java.io.InputStream obj309 = null;
-				return obj309;
+				java.io.InputStream obj310 = null;
+				return obj310;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3694,8 +3709,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.TreeMap<java.lang.Integer,java.io.InputStream> getImages() throws RemoteException {
 				log.info("RemoteStreams.getImages()");
-				java.util.TreeMap<java.lang.Integer,java.io.InputStream>				obj310 = new java.util.TreeMap<java.lang.Integer,java.io.InputStream>();
-				return obj310;
+				java.util.TreeMap<java.lang.Integer,java.io.InputStream>				obj311 = new java.util.TreeMap<java.lang.Integer,java.io.InputStream>();
+				return obj311;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3711,22 +3726,22 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.io.InputStream getTextStream() throws RemoteException {
 				log.info("RemoteStreams.getTextStream()");
-				java.io.InputStream obj311 = null;
-				return obj311;
-			}
-			@Override
-			// checkpoint byps.gen.j.PrintContext:398
-			public java.io.InputStream getVideoCheckSupportByteRange() throws RemoteException {
-				log.info("RemoteStreams.getVideoCheckSupportByteRange()");
 				java.io.InputStream obj312 = null;
 				return obj312;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
-			public java.io.InputStream getStreamDeferedProperies() throws RemoteException {
-				log.info("RemoteStreams.getStreamDeferedProperies()");
+			public java.io.InputStream getVideoCheckSupportByteRange() throws RemoteException {
+				log.info("RemoteStreams.getVideoCheckSupportByteRange()");
 				java.io.InputStream obj313 = null;
 				return obj313;
+			}
+			@Override
+			// checkpoint byps.gen.j.PrintContext:398
+			public java.io.InputStream getStreamDeferedProperies() throws RemoteException {
+				log.info("RemoteStreams.getStreamDeferedProperies()");
+				java.io.InputStream obj314 = null;
+				return obj314;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3737,8 +3752,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.io.InputStream getStreamDoNotClone() throws RemoteException {
 				log.info("RemoteStreams.getStreamDoNotClone()");
-				java.io.InputStream obj314 = null;
-				return obj314;
+				java.io.InputStream obj315 = null;
+				return obj315;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3749,8 +3764,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.io.InputStream getSharedStream(long id) throws RemoteException {
 				log.info("RemoteStreams.getSharedStream()");
-				java.io.InputStream obj315 = null;
-				return obj315;
+				java.io.InputStream obj316 = null;
+				return obj316;
 			}
 		});
 		
@@ -3764,16 +3779,16 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public byps.test.api.auth.SessionInfo login(byps.test.api.auth.SessionInfo sess, java.lang.String userName, java.lang.String userPwd) throws RemoteException {
 				log.info("RemoteWithAuthentication.login()");
-				byps.test.api.auth.SessionInfo obj317 = new byps.test.api.auth.SessionInfo();
-				obj317.sessionID = "STRING";
-				return obj317;
+				byps.test.api.auth.SessionInfo obj318 = new byps.test.api.auth.SessionInfo();
+				obj318.sessionID = "STRING";
+				return obj318;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
 			public int doit(byps.test.api.auth.SessionInfo sess, int value) throws RemoteException {
 				log.info("RemoteWithAuthentication.doit()");
-				int				obj318 = 9876543;
-				return obj318;
+				int				obj319 = 9876543;
+				return obj319;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3792,15 +3807,15 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public int incrementInt(int a) throws RemoteException {
 				log.info("ClientIF.incrementInt()");
-				int				obj319 = 9876543;
-				return obj319;
+				int				obj320 = 9876543;
+				return obj320;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.List<java.io.InputStream> getStreams(int ctrl) throws RemoteException {
 				log.info("ClientIF.getStreams()");
-				java.util.List<java.io.InputStream>				obj320 = new ArrayList<java.io.InputStream>();
-				return obj320;
+				java.util.List<java.io.InputStream>				obj321 = new ArrayList<java.io.InputStream>();
+				return obj321;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3811,11 +3826,11 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public byps.test.api.srvr.ChatStructure sendChat(byps.test.api.srvr.ChatStructure cs) throws RemoteException {
 				log.info("ClientIF.sendChat()");
-				byps.test.api.srvr.ChatStructure obj322 = new byps.test.api.srvr.ChatStructure();
-				obj322.msg = "STRING";
-				obj322.sentAt = 9.876;
-				obj322.receivedAt = 9.876;
-				return obj322;
+				byps.test.api.srvr.ChatStructure obj323 = new byps.test.api.srvr.ChatStructure();
+				obj323.msg = "STRING";
+				obj323.sentAt = 9.876;
+				obj323.receivedAt = 9.876;
+				return obj323;
 			}
 		});
 		
@@ -3824,8 +3839,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public int callClientIncrementInt(int v) throws RemoteException {
 				log.info("ServerIF.callClientIncrementInt()");
-				int				obj323 = 9876543;
-				return obj323;
+				int				obj324 = 9876543;
+				return obj324;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3836,15 +3851,15 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public byps.test.api.srvr.ClientIF getPartner() throws RemoteException {
 				log.info("ServerIF.getPartner()");
-				byps.test.api.srvr.ClientIF obj324 = null;
-				return obj324;
+				byps.test.api.srvr.ClientIF obj325 = null;
+				return obj325;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.List<java.io.InputStream> getStreamsFromClient(boolean materializeOnServer) throws RemoteException {
 				log.info("ServerIF.getStreamsFromClient()");
-				java.util.List<java.io.InputStream>				obj325 = new ArrayList<java.io.InputStream>();
-				return obj325;
+				java.util.List<java.io.InputStream>				obj326 = new ArrayList<java.io.InputStream>();
+				return obj326;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3860,22 +3875,22 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public byps.test.api.srvr.ClientIF getClient(int id) throws RemoteException {
 				log.info("ServerIF.getClient()");
-				byps.test.api.srvr.ClientIF obj326 = null;
-				return obj326;
+				byps.test.api.srvr.ClientIF obj327 = null;
+				return obj327;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
 			public java.util.Set<java.lang.Integer> getClientIds() throws RemoteException {
 				log.info("ServerIF.getClientIds()");
-				java.util.Set<java.lang.Integer>				obj327 = new HashSet<java.lang.Integer>();
-				return obj327;
+				java.util.Set<java.lang.Integer>				obj328 = new HashSet<java.lang.Integer>();
+				return obj328;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
 			public int callClientParallel(int v) throws RemoteException {
 				log.info("ServerIF.callClientParallel()");
-				int				obj328 = 9876543;
-				return obj328;
+				int				obj329 = 9876543;
+				return obj329;
 			}
 		});
 		
@@ -3889,84 +3904,84 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public byps.test.api.ver.Evolve getEvolve() throws RemoteException {
 				log.info("EvolveIF.getEvolve()");
-				byps.test.api.ver.Evolve obj330 = new byps.test.api.ver.Evolve();
-				obj330.bool1 = true;
-				obj330.byte1 = (byte)1;
-				obj330.char1 = 'a';
-				obj330.short1 = (short)123;
-				obj330.int1 = 9876543;
-				obj330.long1 = 987654321012345L;
-				obj330.float1 = 1.23f;
-				obj330.double1 = 9.876;
-				obj330.bools1 = new boolean[0];
-				obj330.bytes1 = new byte[0];
-				obj330.chars1 = new char[0];
-				obj330.shorts1 = new short[0];
-				obj330.ints1 = new int[0];
-				obj330.longs1 = new long[0];
-				obj330.floats1 = new float[0];
-				obj330.doubles1 = new double[0];
-				obj330.str1 = "STRING";
-				{
-					byps.test.api.ver.Evolve2 obj331 = new byps.test.api.ver.Evolve2();
-					obj331.setN1(9876543);
-					obj330.evo1 = obj331;
-				}
-				obj330.list1 = new ArrayList<java.lang.Integer>();
-				obj330.set1 = new HashSet<java.lang.Integer>();
-				obj330.map1 = new HashMap<java.lang.Integer,java.lang.Integer>();
-				obj330.bool2 = true;
-				obj330.byte2 = (byte)1;
-				obj330.char2 = 'a';
-				obj330.short2 = (short)123;
-				obj330.int2 = 9876543;
-				obj330.long2 = 987654321012345L;
-				obj330.float2 = 1.23f;
-				obj330.double2 = 9.876;
-				obj330.bools2 = new boolean[0];
-				obj330.bytes2 = new byte[0];
-				obj330.chars2 = new char[0];
-				obj330.shorts2 = new short[0];
-				obj330.ints2 = new int[0];
-				obj330.longs2 = new long[0];
-				obj330.floats2 = new float[0];
-				obj330.doubles2 = new double[0];
-				obj330.str2 = "STRING";
+				byps.test.api.ver.Evolve obj331 = new byps.test.api.ver.Evolve();
+				obj331.bool1 = true;
+				obj331.byte1 = (byte)1;
+				obj331.char1 = 'a';
+				obj331.short1 = (short)123;
+				obj331.int1 = 9876543;
+				obj331.long1 = 987654321012345L;
+				obj331.float1 = 1.23f;
+				obj331.double1 = 9.876;
+				obj331.bools1 = new boolean[0];
+				obj331.bytes1 = new byte[0];
+				obj331.chars1 = new char[0];
+				obj331.shorts1 = new short[0];
+				obj331.ints1 = new int[0];
+				obj331.longs1 = new long[0];
+				obj331.floats1 = new float[0];
+				obj331.doubles1 = new double[0];
+				obj331.str1 = "STRING";
 				{
 					byps.test.api.ver.Evolve2 obj332 = new byps.test.api.ver.Evolve2();
 					obj332.setN1(9876543);
-					obj330.evo2 = obj332;
+					obj331.evo1 = obj332;
 				}
-				obj330.list2 = new ArrayList<java.lang.Integer>();
-				obj330.set2 = new HashSet<java.lang.Integer>();
-				obj330.map2 = new HashMap<java.lang.Integer,java.lang.Integer>();
-				obj330.bool3 = true;
-				obj330.byte3 = (byte)1;
-				obj330.char3 = 'a';
-				obj330.short3 = (short)123;
-				obj330.int3 = 9876543;
-				obj330.long3 = 987654321012345L;
-				obj330.float3 = 1.23f;
-				obj330.double3 = 9.876;
-				obj330.bools3 = new boolean[0];
-				obj330.bytes3 = new byte[0];
-				obj330.chars3 = new char[0];
-				obj330.shorts3 = new short[0];
-				obj330.ints3 = new int[0];
-				obj330.longs3 = new long[0];
-				obj330.floats3 = new float[0];
-				obj330.doubles3 = new double[0];
-				obj330.str3 = "STRING";
+				obj331.list1 = new ArrayList<java.lang.Integer>();
+				obj331.set1 = new HashSet<java.lang.Integer>();
+				obj331.map1 = new HashMap<java.lang.Integer,java.lang.Integer>();
+				obj331.bool2 = true;
+				obj331.byte2 = (byte)1;
+				obj331.char2 = 'a';
+				obj331.short2 = (short)123;
+				obj331.int2 = 9876543;
+				obj331.long2 = 987654321012345L;
+				obj331.float2 = 1.23f;
+				obj331.double2 = 9.876;
+				obj331.bools2 = new boolean[0];
+				obj331.bytes2 = new byte[0];
+				obj331.chars2 = new char[0];
+				obj331.shorts2 = new short[0];
+				obj331.ints2 = new int[0];
+				obj331.longs2 = new long[0];
+				obj331.floats2 = new float[0];
+				obj331.doubles2 = new double[0];
+				obj331.str2 = "STRING";
 				{
 					byps.test.api.ver.Evolve2 obj333 = new byps.test.api.ver.Evolve2();
 					obj333.setN1(9876543);
-					obj330.evo3 = obj333;
+					obj331.evo2 = obj333;
 				}
-				obj330.list3 = new ArrayList<java.lang.Integer>();
-				obj330.set3 = new HashSet<java.lang.Integer>();
-				obj330.map3 = new HashMap<java.lang.Integer,java.lang.Integer>();
-				obj330.since793 = 9876543;
-				return obj330;
+				obj331.list2 = new ArrayList<java.lang.Integer>();
+				obj331.set2 = new HashSet<java.lang.Integer>();
+				obj331.map2 = new HashMap<java.lang.Integer,java.lang.Integer>();
+				obj331.bool3 = true;
+				obj331.byte3 = (byte)1;
+				obj331.char3 = 'a';
+				obj331.short3 = (short)123;
+				obj331.int3 = 9876543;
+				obj331.long3 = 987654321012345L;
+				obj331.float3 = 1.23f;
+				obj331.double3 = 9.876;
+				obj331.bools3 = new boolean[0];
+				obj331.bytes3 = new byte[0];
+				obj331.chars3 = new char[0];
+				obj331.shorts3 = new short[0];
+				obj331.ints3 = new int[0];
+				obj331.longs3 = new long[0];
+				obj331.floats3 = new float[0];
+				obj331.doubles3 = new double[0];
+				obj331.str3 = "STRING";
+				{
+					byps.test.api.ver.Evolve2 obj334 = new byps.test.api.ver.Evolve2();
+					obj334.setN1(9876543);
+					obj331.evo3 = obj334;
+				}
+				obj331.list3 = new ArrayList<java.lang.Integer>();
+				obj331.set3 = new HashSet<java.lang.Integer>();
+				obj331.map3 = new HashMap<java.lang.Integer,java.lang.Integer>();
+				obj331.since793 = 9876543;
+				return obj331;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398
@@ -3977,8 +3992,8 @@ public class TestCompatibleApi_Testser {
 			// checkpoint byps.gen.j.PrintContext:398
 			public byps.test.api.ver.EvolveIF getClient() throws RemoteException {
 				log.info("EvolveIF.getClient()");
-				byps.test.api.ver.EvolveIF obj334 = null;
-				return obj334;
+				byps.test.api.ver.EvolveIF obj335 = null;
+				return obj335;
 			}
 			@Override
 			// checkpoint byps.gen.j.PrintContext:398

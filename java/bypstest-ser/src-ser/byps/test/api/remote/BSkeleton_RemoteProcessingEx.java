@@ -32,5 +32,19 @@ public class BSkeleton_RemoteProcessingEx extends BSkeleton implements RemotePro
 		}
 	}
 	
+	// checkpoint byps.gen.j.PrintContext:398
+	public java.lang.String getClientIp() throws RemoteException {
+		throw new BException(BExceptionC.UNSUPPORTED_METHOD, "");
+	}
+	// checkpoint byps.gen.j.PrintContext:442
+	public void getClientIp(final BAsyncResult<String> asyncResult) {
+		try {
+			java.lang.String ret = getClientIp();
+			asyncResult.setAsyncResult(ret, null);
+		} catch (Throwable e) {
+			asyncResult.setAsyncResult(null, e);
+		}
+	}
+	
 	
 }

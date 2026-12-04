@@ -33,5 +33,19 @@ public class BStub_RemoteProcessingEx extends BStub implements RemoteProcessingE
 		transport.sendMethod(req, asyncResult);
 	}
 	
+	// checkpoint byps.gen.j.PrintContext:398
+	public java.lang.String getClientIp() throws RemoteException {
+		// checkpoint byps.gen.j.GenRemoteStub:46
+		final BSyncResult<String> asyncResult = new BSyncResult<String>();		
+		getClientIp(asyncResult);
+		return asyncResult.getResult();		
+	}
+	// checkpoint byps.gen.j.PrintContext:442
+	public void getClientIp(final BAsyncResult<String> asyncResult) {
+		// checkpoint byps.gen.j.GenRemoteStub:113
+		BRequest_RemoteProcessingEx_getClientIp req = new BRequest_RemoteProcessingEx_getClientIp();		
+		transport.sendMethod(req, asyncResult);
+	}
+	
 	
 }

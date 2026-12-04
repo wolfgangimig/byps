@@ -5637,6 +5637,34 @@
         ]
       }
     },
+    "/RemoteProcessingEx/getClientIp": {
+      "summary": "Check that the client IP address is available in the server method.",
+      "description": "BYPS-98",
+      "post": {
+        "tags": [
+          "RemoteProcessingEx"
+        ],
+        "operationId": "RemoteProcessingEx_getClientIp",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BResult_10"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apiKey": [],
+            "basic": []
+          }
+        ]
+      }
+    },
     "/RemoteProcessingEx/getValueAfterProcessingExceptions": {
       "summary": "This function sleeps the given number of seconds and returns true.",
       "description": "Interface byps.test.api.remote.RemoteProcessingEx, method getValueAfterProcessingExceptions",
@@ -7879,6 +7907,9 @@
         "items": {
           "$ref": "#/components/schemas/Array4Ofint"
         }
+      },
+      "BRequest_RemoteProcessingEx_getClientIp": {
+        "type": "object"
       },
       "MapToNode": {
         "type": "object",

@@ -297,7 +297,7 @@ namespace byps.test.api.prim
 		/// <remarks>
 		/// BYPS-95
 		/// </remarks>
-		public const String STRING_WITH_SPECIAL_CHARS = "pilcrow:\u00b6 - Euro:\u20ac - Emoji:\ud83d\ude2b";
+		public const String STRING_WITH_SPECIAL_CHARS = "\ud83d\udc4d - 0000:\0 - pilcrow:\u00b6 - Euro:\u20ac - Emoji:\ud83d\ude2b";
 
 		protected bool boolValValue;
 

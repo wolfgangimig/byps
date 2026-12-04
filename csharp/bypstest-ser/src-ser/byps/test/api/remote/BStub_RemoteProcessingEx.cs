@@ -31,6 +31,22 @@ namespace byps.test.api.remote
 			return await task;
 		}
 		
+		public virtual String GetClientIp() {
+			BSyncResult<String> asyncResult = new BSyncResult<String>();			
+			GetClientIp(BAsyncResultHelper.ToDelegate<String>(asyncResult));
+			return asyncResult.GetResult();			
+		}
+		public virtual void GetClientIp(BAsyncResult<String> asyncResult) {
+			BRequest_RemoteProcessingEx_getClientIp req = new BRequest_RemoteProcessingEx_getClientIp();			
+			transport.sendMethod(req, asyncResult);
+		}
+		// checkpoint byps.gen.cs.GenRemoteStub:133
+		public async Task<String> GetClientIpAsync(){
+			BRequest_RemoteProcessingEx_getClientIp req = new BRequest_RemoteProcessingEx_getClientIp();			
+			Task<String> task = Task<String>.Factory.FromAsync(transport.BeginSend<String>, transport.EndSend<String>, req, null);
+			return await task;
+		}
+		
 		
 	}
 }

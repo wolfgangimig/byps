@@ -463,7 +463,7 @@ namespace byps { namespace test { namespace api { namespace prim {
 // Implementation of class PrimitiveTypes
 // Generated from class byps.gen.cpp.GenApiClass
 
-const ::std::wstring PrimitiveTypes::STRING_WITH_SPECIAL_CHARS = std::wstring(L"pilcrow:\u00b6 - Euro:\u20ac - Emoji:\ud83d\ude2b");
+const ::std::wstring PrimitiveTypes::STRING_WITH_SPECIAL_CHARS = std::wstring(L"\ud83d\udc4d - 0000:\0 - pilcrow:\u00b6 - Euro:\u20ac - Emoji:\ud83d\ude2b");
 
 // checkpoint byps.gen.cpp.GenApiClass:505
 PrimitiveTypes::PrimitiveTypes() {

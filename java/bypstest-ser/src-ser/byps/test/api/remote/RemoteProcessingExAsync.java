@@ -22,5 +22,16 @@ public interface RemoteProcessingExAsync extends BRemote,
 	// checkpoint byps.gen.j.PrintContext:442
 	public void getValueAfterProcessingExceptions(int sleepSeconds, final BAsyncResult<Boolean> asyncResult) ;
 	
+	/**
+	 * BYPS-98
+	 * @return 
+	 * Check that the client IP address is available in the server method.
+	 * @throws RemoteException
+	*/
+	// checkpoint byps.gen.j.PrintContext:398
+	public java.lang.String getClientIp() throws RemoteException;
+	// checkpoint byps.gen.j.PrintContext:442
+	public void getClientIp(final BAsyncResult<String> asyncResult) ;
+	
 	
 }

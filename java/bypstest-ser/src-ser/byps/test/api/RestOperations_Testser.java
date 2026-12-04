@@ -187,6 +187,7 @@ public class RestOperations_Testser extends RestOperations {
 		add("post", "/RemotePrimitiveTypes/setString", new Operation("RemotePrimitiveTypes_setString"));
 		add("post", "/RemotePrimitiveTypes/throwException", new Operation("RemotePrimitiveTypes_throwException"));
 		add("post", "/RemotePrimitiveTypes/voidFunctionVoid", new Operation("RemotePrimitiveTypes_voidFunctionVoid"));
+		add("post", "/RemoteProcessingEx/getClientIp", new Operation("RemoteProcessingEx_getClientIp"));
 		add("post", "/RemoteProcessingEx/getValueAfterProcessingExceptions", new Operation("RemoteProcessingEx_getValueAfterProcessingExceptions"));
 		add("post", "/RemoteReferences/getNode", new Operation("RemoteReferences_getNode"));
 		add("post", "/RemoteReferences/setNode", new Operation("RemoteReferences_setNode"));

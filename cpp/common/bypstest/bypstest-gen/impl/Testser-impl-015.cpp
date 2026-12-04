@@ -3,6 +3,51 @@ using namespace ::std;
 using namespace ::byps;
 
 namespace byps { namespace test { namespace api { namespace remote { 
+byps::PSetShort BStub_RemoteSetTypes::getShort1()  {
+	BSyncResultT< byps::PSetShort > syncResult;	
+	getShort1([&syncResult](byps::PSetShort v, BException ex) {
+		syncResult.setAsyncResult(v, ex);
+	});
+	return syncResult.getResult();
+}
+void BStub_RemoteSetTypes::getShort1(::std::function< void (byps::PSetShort, BException ex) > asyncResult)  {
+	PMethodRequest req(new BRequest_RemoteSetTypes_getShort1());
+	PAsyncResult outerResult( new BAsyncResultReceiveMethodL< byps::PSetShort, byps::test::api::BResult_2028443792 >(asyncResult) );
+	transport->sendMethod(req, outerResult);
+}
+}}}}
+
+namespace byps { namespace test { namespace api { namespace remote { 
+void BStub_RemoteSetTypes::setShort1(const byps::PSetShort& short1)  {
+	BSyncResultT< bool > syncResult;	
+	setShort1(short1, [&syncResult](bool v, BException ex) {
+		syncResult.setAsyncResult(v, ex);
+	});
+	syncResult.getResult();
+}
+void BStub_RemoteSetTypes::setShort1(const byps::PSetShort& short1, ::std::function< void (bool, BException ex) > asyncResult)  {
+	PMethodRequest req(new BRequest_RemoteSetTypes_setShort1(short1));
+	PAsyncResult outerResult( new BAsyncResultReceiveMethodL< bool, byps::test::api::BResult_19 >(asyncResult) );
+	transport->sendMethod(req, outerResult);
+}
+}}}}
+
+namespace byps { namespace test { namespace api { namespace remote { 
+byps::PSetInteger BStub_RemoteSetTypes::getInt1()  {
+	BSyncResultT< byps::PSetInteger > syncResult;	
+	getInt1([&syncResult](byps::PSetInteger v, BException ex) {
+		syncResult.setAsyncResult(v, ex);
+	});
+	return syncResult.getResult();
+}
+void BStub_RemoteSetTypes::getInt1(::std::function< void (byps::PSetInteger, BException ex) > asyncResult)  {
+	PMethodRequest req(new BRequest_RemoteSetTypes_getInt1());
+	PAsyncResult outerResult( new BAsyncResultReceiveMethodL< byps::PSetInteger, byps::test::api::BResult_1493282670 >(asyncResult) );
+	transport->sendMethod(req, outerResult);
+}
+}}}}
+
+namespace byps { namespace test { namespace api { namespace remote { 
 void BStub_RemoteSetTypes::setInt1(const byps::PSetInteger& int1)  {
 	BSyncResultT< bool > syncResult;	
 	setInt1(int1, [&syncResult](bool v, BException ex) {
@@ -1279,6 +1324,7 @@ byps::test::api::BRegistry_Testser::BRegistry_Testser()
 	registerClass(typeid(byps::test::api::remote::BRequest_RemotePrimitiveTypes_setString), byps::test::api::BSerializer_1293977038, 1293977038);
 	registerClass(typeid(byps::test::api::remote::BRequest_RemotePrimitiveTypes_throwException), byps::test::api::BSerializer_1278149706, 1278149706);
 	registerClass(typeid(byps::test::api::remote::BRequest_RemotePrimitiveTypes_voidFunctionVoid), byps::test::api::BSerializer_2033139391, 2033139391);
+	registerClass(typeid(byps::test::api::remote::BRequest_RemoteProcessingEx_getClientIp), byps::test::api::BSerializer_2011915397, 2011915397);
 	registerClass(typeid(byps::test::api::remote::BRequest_RemoteProcessingEx_getValueAfterProcessingExceptions), byps::test::api::BSerializer_1155485035, 1155485035);
 	registerClass(typeid(byps::test::api::remote::BRequest_RemoteReferences_getNode), byps::test::api::BSerializer_1366991859, 1366991859);
 	registerClass(typeid(byps::test::api::remote::BRequest_RemoteReferences_setNode), byps::test::api::BSerializer_693117721, 693117721);

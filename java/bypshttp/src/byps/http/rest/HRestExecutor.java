@@ -21,15 +21,10 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-
-import jakarta.ws.rs.core.MediaType;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-
 import byps.BContentStream;
 import byps.BMethodRequest;
 import byps.BRemote;
@@ -44,6 +39,8 @@ import byps.http.HFileUploadIncomingStream;
 import byps.http.HIncomingStreamSync;
 import byps.http.HServerContext;
 import byps.http.HSession;
+import byps.http.HSyncContext;
+import byps.http.HThreadRequestContext;
 import byps.io.ByteArrayOutputStream;
 import byps.rest.BStreamReference;
 import byps.rest.RestOperations;
@@ -51,6 +48,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
+import jakarta.ws.rs.core.MediaType;
 
 /**
  * Execute REST call.
@@ -190,10 +188,17 @@ public class HRestExecutor {
     response.setContentType("application/json");
     response.setCharacterEncoding(StandardCharsets.UTF_8.name());
     try (Writer writer = response.getWriter()) {
+      
+      // BYPS-98: provide request object as ThreadLocal variable, e.g. to check the client IP inside the method.
+      HThreadRequestContext.set(new HSyncContext(request, response), null);
+      
       executeMethod(remote, method, writer);
     }
     catch (IOException e) {
       log.error("Failed to write response.", e);
+    }
+    finally {
+      HThreadRequestContext.remove();
     }
     
     if (log.isDebugEnabled()) log.debug(")doRest");

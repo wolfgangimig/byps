@@ -61,5 +61,13 @@ public class TestRemoteProcessingEx {
 		log.info(")testContinueOnProcessingException");
 	}
 	
-
+	@Test
+	public void testGetClientIp() throws RemoteException {
+    log.info("testGetClientIp(");
+    
+    String clientIp = client.getRemoteProcessingEx().getClientIp();
+    log.info("clientIp=" + clientIp);
+    
+    log.info(")testGetClientIp");
+  } 
 }
