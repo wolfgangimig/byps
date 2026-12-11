@@ -8,6 +8,8 @@ import org.junit.runners.Suite.SuiteClasses;
 @SuiteClasses({ 
   AllTestsMEDIUM.class,
   AllTestsJSON.class,
+  // protocol independent tests:
+  TestHWireClientR.class,
   })
 public class AllTests {
   

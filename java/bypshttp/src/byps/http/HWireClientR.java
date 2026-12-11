@@ -106,20 +106,25 @@ public class HWireClientR extends BWire {
 
     // If function send() could not find a pending long-poll, it pushed 
     // the message into the queue of pending messages.
-    PendingMessage pendingMessage = pendingMessages.poll(); 
-    if (log.isDebugEnabled()) log.debug("pendingMessage=" + pendingMessage);
+    PendingMessage pendingMessage;
+    // Use the same lock as the send path to check for a pending message and, if there is none,
+    // register the long poll in one step. Otherwise both threads can see an empty opposite queue
+    // and leave a matching message and long poll waiting in separate queues.
+    synchronized (longpollHandoffLock) {
+      pendingMessage = pendingMessages.poll();
+      if (log.isDebugEnabled()) log.debug("pendingMessage=" + pendingMessage);
+      if (pendingMessage == null) {
+        // ... push the long-poll into the queue.
+        lonpollRequests.add(new AsyncRequestFromLongpoll(nextRequest, ibuf.header));
+        if (log.isDebugEnabled()) log.debug("add longpoll to list, #polls=" + lonpollRequests.size());
+      }
+    }
         
     // Pending message available? ...
     if (pendingMessage != null) {
       
       // ... send the pending message immediately to the client.
       nextRequest.setAsyncResult(pendingMessage.msg, null);
-    }
-    else {
-      
-      // ... push the long-poll into the queue.
-      lonpollRequests.add(new AsyncRequestFromLongpoll(nextRequest, ibuf.header));
-      if (log.isDebugEnabled()) log.debug("add longpoll to list, #polls=" + lonpollRequests.size());
     }
     
     if (log.isDebugEnabled()) log.debug(")recvLongPoll");
@@ -198,34 +203,27 @@ public class HWireClientR extends BWire {
   
   protected BAsyncResult<BMessage> getNextLongpollRequestOrPushMessage(BMessage msg) {
     if (log.isDebugEnabled()) log.debug("getNextLongpollRequestOrPushMessage(" + msg);
-    
-    // Get next long-poll request from queue.
-    AsyncRequestFromLongpoll longpollRequest = lonpollRequests.poll();
-    if (log.isDebugEnabled()) log.debug("longpollRequest=" + longpollRequest);
 
-    // long-poll active? ...
-    if (longpollRequest != null) {
-      if (log.isDebugEnabled()) log.debug(")getNextLongpollRequestOrPushMessage=" + longpollRequest.request);
-      return longpollRequest.request;
-    }
-    
-    // Push message into the queue of pending messages.
-    // This message will be immediately sent at the next time recvLongPoll is called.
-    if (log.isDebugEnabled()) log.debug("pendingMessages.offer");
-    if (!pendingMessages.offer(new PendingMessage(msg))) {
-      
-      // --- never executed  {
-      
-      // Queue is full, terminate message with error.
-      if (log.isDebugEnabled()) log.debug("Failed to add pending msg=" + msg);
-      BException ex = new BException(BExceptionC.TOO_MANY_REQUESTS, "Failed to add pending message.");
-      terminateMessage(msg.header.messageId, ex);
-      
-      
-      // }  --- never executed
+    // A long poll can arrive just after this lookup finds no request. Hold the same lock as
+    // recvLongPoll() until the message is queued so the receiver cannot miss it while registering
+    // its long poll. Synchronizing each queue separately does not protect this sequence.
+    synchronized (longpollHandoffLock) {
+      // Get next long-poll request from queue.
+      AsyncRequestFromLongpoll longpollRequest = lonpollRequests.poll();
+      if (log.isDebugEnabled()) log.debug("longpollRequest=" + longpollRequest);
 
+      // long-poll active? ...
+      if (longpollRequest != null) {
+        if (log.isDebugEnabled()) log.debug(")getNextLongpollRequestOrPushMessage=" + longpollRequest.request);
+        return longpollRequest.request;
+      }
+
+      // Push message into the queue of pending messages.
+      // This message will be immediately sent at the next time recvLongPoll is called.
+      if (log.isDebugEnabled()) log.debug("pendingMessages.offer");
+      pendingMessages.offer(new PendingMessage(msg));
     }
-    
+
     if (log.isDebugEnabled()) log.debug(")getNextLongpollRequestOrPushMessage=null");
     return null;
   }
@@ -386,6 +384,8 @@ public class HWireClientR extends BWire {
     }
   }
 
+  // Checking the opposite queue and enqueuing must be atomic, or both sides can wait for each other.
+  private final Object longpollHandoffLock = new Object();
   private final LongPollRequests lonpollRequests = new LongPollRequests();
   private final MapAsyncResults mapAsyncResults = new MapAsyncResults();
   private final PendingMessages pendingMessages = new PendingMessages();
