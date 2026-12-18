@@ -1,5 +1,9 @@
 BYPS Version History
 
+10.23
+
+- BYPS-99: Fix Race Condition in HWireClientR
+
 10.22
 
 - BYPS-98: Provide request object as ThreadLocal variable in REST requests, e.g. to check the client IP inside the method.
