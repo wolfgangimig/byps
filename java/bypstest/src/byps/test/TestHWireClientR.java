@@ -36,6 +36,8 @@ public class TestHWireClientR {
    * exercises different thread interleavings.
    *
    * @throws Exception if synchronization fails or the sender thread reports a failure
+   * 
+   * BYPS-99
    */
   @Test // 0.7s
   public void testConcurrentSendAndLongPoll() throws Exception {
