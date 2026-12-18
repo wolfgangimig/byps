@@ -13,7 +13,9 @@ dependencyCheck {
     suppressionFile = new File("$projectDir/odc-suppressions.xml")
 }
 
-sourceCompatibility = 11
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+}
 
 def readVersion() {
     File propsFile = new File(projectDir.path + "/../byps/res/byps/version.properties");

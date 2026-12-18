@@ -333,10 +333,18 @@ public class TestRemoteServerR {
 		};
 		
 		// Create second client connected to Server2
-		BClient_Testser client2 = TestUtilsHttp.createClient2();
-    client2.getRemotePrimitiveTypes().getBool();
-
-    client2.addRemote(remoteImplOfClient2);
+		// Create client2, connected to Server2
+		BClient_Testser client2;
+		try {
+			 client2 = TestUtilsHttp.createClient2();
+		}
+		catch (IOException e) {
+			// second server is not running
+			return;
+		}
+		client2.getRemotePrimitiveTypes().getBool();
+		
+		client2.addRemote(remoteImplOfClient2);
 		
 		// Publish the interface to all servers
 		client2.getRemoteServerCtrl().publishRemote("remoteOfClient2", remoteImplOfClient2, true);
@@ -436,7 +444,14 @@ public class TestRemoteServerR {
 		};
 		
 		// Create client2, connected to Server2
-		BClient_Testser client2 = TestUtilsHttp.createClient2();
+		BClient_Testser client2;
+		try {
+			 client2 = TestUtilsHttp.createClient2();
+		}
+		catch (IOException e) {
+			// second server is not running
+			return;
+		}
 		client2.addRemote(partner);
 		
 		// Pass the interface of the client2 to the server side of the first client
